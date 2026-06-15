@@ -8,17 +8,29 @@ import Testimonials from './components/Testimonials';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import BlobBackground from './components/BlobBackground';
+import LoadingScreen from './components/LoadingScreen';
 import { Phone, MessageCircle } from 'lucide-react';
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     // Permanently enforce dark mode
     document.body.classList.add('dark');
     document.body.classList.remove('light');
+
+    // Simulate initial loading sequence
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2500);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <div className="app-container">
+      <LoadingScreen isLoading={isLoading} />
+      
       <BlobBackground />
       <Navbar />
       
